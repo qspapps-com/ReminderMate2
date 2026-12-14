@@ -17,7 +17,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -60,7 +59,9 @@ import java.time.format.TextStyle
  * An entry in the "Repeats" picker. Each option knows the rule it produces, so adding one is a
  * single line rather than another branch in a `when`.
  *
- * @param startDay the reminder's own weekday, used by options that repeat on "this day".
+ * @property displayName string resource for the option label in the picker.
+ * @property toRule builds the [RecurrenceRule] for this option; receives the reminder's own
+ * weekday (`startDay`), used by options that repeat on "this day".
  */
 private enum class RepeatOption(
     @StringRes val displayName: Int,
@@ -86,7 +87,6 @@ private enum class RepeatOption(
     Yearly(R.string.repeat_option_yearly, { RecurrenceRule(Frequency.YEARLY) })
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditReminderScreen(
     navController: NavController,

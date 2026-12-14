@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -36,7 +35,6 @@ import com.qspapps.remindermate.ui.core.ReminderItem
 import com.qspapps.remindermate.ui.core.labelRes
 import com.qspapps.remindermate.ui.navigation.AppScreen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AllRemindersScreen(
     navController: NavController,

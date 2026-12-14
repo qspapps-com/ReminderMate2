@@ -6,7 +6,8 @@ import java.time.LocalDateTime
  * A single occurrence of a [Reminder], resolved against the actions recorded against it.
  *
  * Instances are derived, never stored. See
- * [com.qspapps.remindermate.domain.ReminderSchedule] for the functions that build them.
+ * [com.qspapps.remindermate.domain.remindersForDay] and
+ * [com.qspapps.remindermate.domain.overdueReminders] for the functions that build them.
  */
 data class ReminderInstance(
     val reminderId: Long,

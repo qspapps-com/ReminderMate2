@@ -14,7 +14,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
     override fun migrate(db: SupportSQLiteDatabase) {
         // Read every row up front: the cursor must not be open while we write.
         val legacyRules = db.readLegacyRecurrences()
-        for ((id, legacy) in legacyRules) {
+        for ([id, legacy] in legacyRules) {
             val encoded = RecurrenceRule.decodeLegacy(legacy)?.let { Json.encodeToString(it) }
             db.execSQL("UPDATE reminders SET recurrence = ? WHERE id = ?", arrayOf<Any?>(encoded, id))
         }

@@ -26,7 +26,7 @@ object DataConverter {
         // ID Counter (JSON doesn't have IDs, so we generate them to link Actions)
         var currentId = 1L
 
-        for (jsonItem in jsonReminders) {
+        for ((title, description, recurrences, reminders) in jsonReminders) {
             val reminderId = currentId++
 
             // --- 1. Parse Start Time and Recurrence ---
@@ -37,35 +37,33 @@ object DataConverter {
             var startDateTime: LocalDateTime = LocalDateTime.now()
             var recurrenceRule: RecurrenceRule? = null
 
-            val jsonRecurrences = jsonItem.recurrences
-
-            if (jsonRecurrences.isNotEmpty()) {
+            if (recurrences.isNotEmpty()) {
                 // Parse the first recurrence to get a baseline
-                val firstRec = jsonRecurrences.first()
+                val firstRec = recurrences.first()
                 val parsedStart = parseDate(firstRec.startTime) ?: LocalDateTime.now()
                 startDateTime = parsedStart
 
-                if (jsonRecurrences.size == 1) {
+                if (recurrences.size == 1) {
                     // Simple 1:1 mapping
                     recurrenceRule = mapSimpleRecurrence(firstRec)
                 } else {
                     // Complex Case: Multiple recurrence rules (e.g., "Go to office" Mon, Tue, Wed...)
                     // We try to merge them into one WEEKLY rule with specific days.
-                    val (mergedRule, earliestDate) = mergeRecurrences(jsonRecurrences)
+                    val [mergedRule, earliestDate] = mergeRecurrences(recurrences)
                     recurrenceRule = mergedRule
                     startDateTime = earliestDate
                 }
-            } else if (!jsonItem.reminders.isNullOrEmpty()) {
+            } else if (!reminders.isNullOrEmpty()) {
                 // No recurrence rule, but has a scheduled instance (One-time task)
-                startDateTime = parseDate(jsonItem.reminders.first().firstWhen) ?: LocalDateTime.now()
+                startDateTime = parseDate(reminders.first().firstWhen) ?: LocalDateTime.now()
             }
 
             // --- 2. Build the Target Reminder ---
 
             val reminder = Reminder(
                 id = reminderId,
-                title = jsonItem.title,
-                description = jsonItem.description.ifBlank { null },
+                title = title,
+                description = description.ifBlank { null },
                 startDateTime = startDateTime,
                 recurrence = recurrenceRule
             )
@@ -73,7 +71,7 @@ object DataConverter {
 
             // --- 3. Build Actions (History) ---
 
-            jsonItem.reminders?.forEach { instance ->
+            reminders?.forEach { instance ->
                 val firstTime = parseDate(instance.firstWhen)
                 val finalTime = parseDate(instance.scheduledTime) // "when" in JSON
 

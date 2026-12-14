@@ -22,7 +22,6 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,7 +62,6 @@ import androidx.compose.ui.platform.testTag
 import java.time.LocalTime
 import java.util.concurrent.TimeUnit
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     navController: NavController,
@@ -274,7 +272,7 @@ fun SettingsScreen(
                     System.currentTimeMillis() - TimeUnit.DAYS.toMillis(ERROR_VISIBLE_DAYS)
 
                 if (errorData != null && errorData.second > sevenDaysAgo) {
-                    val (message, timestamp) = errorData
+                    val [message, timestamp] = errorData
                     val dateString = LocalDateTime.ofInstant(
                         Instant.ofEpochMilli(timestamp),
                         ZoneId.systemDefault()
@@ -300,8 +298,12 @@ fun SettingsScreen(
                         SettingsItem(
                             icon = Icons.Default.History,
                             title = stringResource(id = R.string.worker_status_title),
-                            // map is inline, so the composable describe() may be called inside it
-                            subtitle = statuses.map { it.describe() }.joinToString("\n"),
+                            subtitle = buildString {
+                                statuses.forEachIndexed { index, status ->
+                                    if (index > 0) append('\n')
+                                    append(status.describe())
+                                }
+                            },
                             onClick = { }
                         )
                     }

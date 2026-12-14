@@ -1,7 +1,6 @@
 package com.qspapps.remindermate.ui.core
 
 import android.widget.Toast
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
@@ -18,7 +17,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomSnoozeDialogs(
     onDismiss: () -> Unit,
