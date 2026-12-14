@@ -13,7 +13,9 @@ kotlin {
 android {
     namespace = "com.qspapps.remindermate"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
@@ -109,4 +111,5 @@ dependencies {
 configurations.all {
     exclude(group = "io.opencensus", module = "opencensus-api")
     exclude(group = "io.opencensus", module = "opencensus-proto")
+    resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}")
 }
