@@ -98,30 +98,37 @@
     <string name="language_marathi">Maratí</string>
     <plurals name="recurrence_minute">
         <item quantity="one">cada minuto</item>
+        <item quantity="many">cada %d minutos</item>
         <item quantity="other">cada %d minutos</item>
     </plurals>
     <plurals name="recurrence_hour">
         <item quantity="one">cada hora</item>
+        <item quantity="many">cada %d horas</item>
         <item quantity="other">cada %d horas</item>
     </plurals>
     <plurals name="recurrence_day">
         <item quantity="one">diariamente</item>
+        <item quantity="many">cada %d días</item>
         <item quantity="other">cada %d días</item>
     </plurals>
     <plurals name="recurrence_week">
         <item quantity="one">semanalmente</item>
+        <item quantity="many">cada %d semanas</item>
         <item quantity="other">cada %d semanas</item>
     </plurals>
     <plurals name="recurrence_month">
         <item quantity="one">mensualmente</item>
+        <item quantity="many">cada %d meses</item>
         <item quantity="other">cada %d meses</item>
     </plurals>
     <plurals name="recurrence_year">
         <item quantity="one">anualmente</item>
+        <item quantity="many">cada %d años</item>
         <item quantity="other">cada %d años</item>
     </plurals>
     <plurals name="recurrence_for_times">
         <item quantity="one"> por 1 vez</item>
+        <item quantity="many"> por %d veces</item>
         <item quantity="other"> por %d veces</item>
     </plurals>
     <string name="notifications_disabled_toast">Las notificaciones están desactivadas. No recibirá recordatorios.</string>
@@ -131,10 +138,18 @@
     <string name="permission_decline">No, gracias</string>
     <string name="notification_due_at">Vence: %1$s</string>
     <string name="notification_action_complete">Completar</string>
-    <string name="notification_action_snooze">Posponer +%1$d min</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">Posponer +%1$d min</item>
+        <item quantity="many">Posponer +%1$d min</item>
+        <item quantity="other">Posponer +%1$d min</item>
+    </plurals>
     <string name="about">Acerca de</string>
     <string name="never">Nunca</string>
-    <string name="overdue_reminders_message">Tienes %d recordatorios vencidos. Toca para verlos.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">Tienes %d recordatorio vencido. Toca para verlo.</item>
+        <item quantity="many">Tienes %d recordatorios vencidos. Toca para verlos.</item>
+        <item quantity="other">Tienes %d recordatorios vencidos. Toca para verlos.</item>
+    </plurals>
     <string name="snooze_until_menu_item">Posponer hasta %1$s</string>
     <string name="today">Hoy</string>
     <string name="reminders_section_title">Recordatorios</string>

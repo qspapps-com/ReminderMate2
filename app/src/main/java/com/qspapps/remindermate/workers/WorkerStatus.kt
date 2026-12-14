@@ -25,7 +25,7 @@ private val expectedIntervalsMs = mapOf(
 fun workerStatuses(
     history: Map<String, Long>,
     now: Long = System.currentTimeMillis()
-): List<WorkerStatus> = expectedIntervalsMs.mapNotNull { (workName, intervalMs) ->
+): List<WorkerStatus> = expectedIntervalsMs.mapNotNull { [workName, intervalMs] ->
     val lastRun = history[workName]
     when {
         lastRun == null -> WorkerStatus.NeverRun(workName)

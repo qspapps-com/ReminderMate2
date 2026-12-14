@@ -124,10 +124,14 @@
     <string name="permission_decline">いいえ</string>
     <string name="notification_due_at">期限: %1$s</string>
     <string name="notification_action_complete">完了</string>
-    <string name="notification_action_snooze">スヌーズ +%1$d分</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="other">スヌーズ +%1$d分</item>
+    </plurals>
     <string name="about">アプリについて</string>
     <string name="never">なし</string>
-    <string name="overdue_reminders_message">%d 件の期限切れリマインダーがあります。タップして表示します。</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="other">%d 件の期限切れリマインダーがあります。タップして表示します。</item>
+    </plurals>
     <string name="snooze_until_menu_item">%1$sまでスヌーズ</string>
     <string name="today">今日</string>
     <string name="reminders_section_title">リマインダー</string>

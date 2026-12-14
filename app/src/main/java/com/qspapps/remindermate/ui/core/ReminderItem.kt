@@ -28,47 +28,47 @@ fun ReminderItem(
     var showMenu by remember { mutableStateOf(false) }
 
     ListItem(
-        headlineContent = { Text(reminder.title) },
-        supportingContent = {
-            val formatPattern = stringResource(id = R.string.reminder_item_date_time_format)
-            val dateTimeFormatter = remember(formatPattern) { DateTimeFormatter.ofPattern(formatPattern) }
-            val fullDescription = buildString {
-                if (!reminder.description.isNullOrEmpty()) {
-                    append(reminder.description)
-                    append("\n")
-                }
-                append(stringResource(id = R.string.reminder_starts_prefix))
-                append(reminder.startDateTime.format(dateTimeFormatter))
-                append("\n")
-                append(formatRecurrenceRule(reminder.recurrence))
-            }
-            Text(text = fullDescription)
-        },
         trailingContent = {
-            Box {
-                IconButton(onClick = { showMenu = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(id = R.string.more_options))
+                Box {
+                    IconButton(onClick = { showMenu = true }) {
+                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(id = R.string.more_options))
+                    }
+                    DropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(id = R.string.update_menu_item)) },
+                            onClick = {
+                                showMenu = false
+                                onUpdate(reminder.id)
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(id = R.string.delete_menu_item)) },
+                            onClick = {
+                                showMenu = false
+                                onDelete(reminder.id)
+                            }
+                        )
+                    }
                 }
-                DropdownMenu(
-                    expanded = showMenu,
-                    onDismissRequest = { showMenu = false }
-                ) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(id = R.string.update_menu_item)) },
-                        onClick = {
-                            showMenu = false
-                            onUpdate(reminder.id)
-                        }
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(id = R.string.delete_menu_item)) },
-                        onClick = {
-                            showMenu = false
-                            onDelete(reminder.id)
-                        }
-                    )
+            },
+        supportingContent = {
+                val formatPattern = stringResource(id = R.string.reminder_item_date_time_format)
+                val dateTimeFormatter = remember(formatPattern) { DateTimeFormatter.ofPattern(formatPattern) }
+                val fullDescription = buildString {
+                    if (!reminder.description.isNullOrEmpty()) {
+                        append(reminder.description)
+                        append("\n")
+                    }
+                    append(stringResource(id = R.string.reminder_starts_prefix))
+                    append(reminder.startDateTime.format(dateTimeFormatter))
+                    append("\n")
+                    append(formatRecurrenceRule(reminder.recurrence))
                 }
-            }
-        }
+                Text(text = fullDescription)
+            },
+        content = { Text(reminder.title) },
     )
 }

@@ -29,6 +29,7 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,7 +54,6 @@ import java.time.format.DateTimeFormatter
 /** Horizontal drag distance, in pixels, that moves the view by one day. */
 private const val DAY_SWIPE_THRESHOLD = 100f
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     navController: NavController,
@@ -163,11 +163,19 @@ fun HomeScreen(
                 // LazyColumn keeps the first visible item in place by key, so snoozing the top
                 // reminder (which moves it down the timeline) would drag the viewport with it.
                 // Keep the current index and offset instead whenever the list contents change.
-                remember(reminders) {
-                    listState.requestScrollToItem(
-                        listState.firstVisibleItemIndex,
-                        listState.firstVisibleItemScrollOffset
-                    )
+                val previousReminders = remember {
+                    object {
+                        var value = reminders
+                    }
+                }
+                if (previousReminders.value != reminders) {
+                    SideEffect {
+                        previousReminders.value = reminders
+                        listState.requestScrollToItem(
+                            listState.firstVisibleItemIndex,
+                            listState.firstVisibleItemScrollOffset
+                        )
+                    }
                 }
                 LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                     items(

@@ -102,11 +102,17 @@
     <string name="permission_decline">No thanks</string>
     <string name="notification_due_at">Due at %1$s</string>
     <string name="notification_action_complete">Complete</string>
-    <string name="notification_action_snooze">Snooze +%1$d mins</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">Snooze +%1$d min</item>
+        <item quantity="other">Snooze +%1$d mins</item>
+    </plurals>
     <string name="never">Never</string>
     <string name="about">About</string>
     <string name="overdue_reminders_title">Overdue Reminders</string>
-    <string name="overdue_reminders_message">You have %d overdue reminders. Tap to view them.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">You have %d overdue reminder. Tap to view it.</item>
+        <item quantity="other">You have %d overdue reminders. Tap to view them.</item>
+    </plurals>
     <string name="snooze_until_menu_item">Snooze until %1$s</string>
     <string name="today">Today</string>
     <string name="reminders_section_title">Reminders</string>

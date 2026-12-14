@@ -131,10 +131,16 @@
     <string name="permission_decline">नको, धन्यवाद</string>
     <string name="notification_due_at">वेळ: %1$s</string>
     <string name="notification_action_complete">पूर्ण करा</string>
-    <string name="notification_action_snooze">स्नूझ +%1$d मिनिटे</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">स्नूझ +%1$d मिनिट</item>
+        <item quantity="other">स्नूझ +%1$d मिनिटे</item>
+    </plurals>
     <string name="about">अ‍ॅपबद्दल</string>
     <string name="never">कधीही नाही</string>
-    <string name="overdue_reminders_message">तुमच्याकडे %d मुदत संपलेले रिमाइंडर्स आहेत. ते पाहण्यासाठी टॅप करा.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">तुमच्याकडे %d मुदत संपलेला रिमाइंडर आहे. तो पाहण्यासाठी टॅप करा.</item>
+        <item quantity="other">तुमच्याकडे %d मुदत संपलेले रिमाइंडर्स आहेत. ते पाहण्यासाठी टॅप करा.</item>
+    </plurals>
     <string name="snooze_until_menu_item">%1$s पर्यंत स्नूझ करा</string>
     <string name="today">आज</string>
     <string name="reminders_section_title">स्मरणपत्रे</string>

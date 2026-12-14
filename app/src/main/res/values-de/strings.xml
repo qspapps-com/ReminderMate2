@@ -131,10 +131,16 @@
     <string name="permission_decline">Nein danke</string>
     <string name="notification_due_at">Fällig um %1$s</string>
     <string name="notification_action_complete">Erledigen</string>
-    <string name="notification_action_snooze">Schlummern +%1$d Min.</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">Schlummern +%1$d Min.</item>
+        <item quantity="other">Schlummern +%1$d Min.</item>
+    </plurals>
     <string name="about">Über</string>
     <string name="never">Nie</string>
-    <string name="overdue_reminders_message">Sie haben %d überfällige Erinnerungen. Tippen Sie zum Anzeigen.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">Sie haben %d überfällige Erinnerung. Tippen Sie zum Anzeigen.</item>
+        <item quantity="other">Sie haben %d überfällige Erinnerungen. Tippen Sie zum Anzeigen.</item>
+    </plurals>
     <string name="snooze_until_menu_item">Schlummern bis %1$s</string>
     <string name="today">Heute</string>
     <string name="reminders_section_title">Erinnerungen</string>

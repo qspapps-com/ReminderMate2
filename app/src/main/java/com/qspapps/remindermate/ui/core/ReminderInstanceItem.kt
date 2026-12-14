@@ -71,52 +71,52 @@ fun ReminderInstanceItem(
     ListItem(
         modifier = Modifier.testTag("reminder_item_${reminderInstance.title}"),
         leadingContent = {
-            Checkbox(
-                checked = reminderInstance.isCompleted,
-                onCheckedChange = { actions.onCompletedChange(reminderInstance) }
-            )
-        },
-        headlineContent = { Text(reminderInstance.title, style = textStyle) },
-        supportingContent = { supportingText(reminderInstance)?.let { Text(it) } },
-        trailingContent = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = if (showDate) {
-                        formatDateTime(reminderInstance.displayTime, "\n")
-                    } else {
-                        formatTime(reminderInstance.displayTime)
-                    },
-                    color = if (isOverdue) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    }
+                Checkbox(
+                    checked = reminderInstance.isCompleted,
+                    onCheckedChange = { actions.onCompletedChange(reminderInstance) }
                 )
-                if (!reminderInstance.isCompleted) {
-                    Box {
-                        IconButton(onClick = { showMenu = true }) {
-                            Icon(
-                                Icons.Default.MoreVert,
-                                contentDescription = stringResource(id = R.string.more_options)
-                            )
+            },
+        trailingContent = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = if (showDate) {
+                            formatDateTime(reminderInstance.displayTime, "\n")
+                        } else {
+                            formatTime(reminderInstance.displayTime)
+                        },
+                        color = if (isOverdue) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
                         }
-                        DropdownMenu(
-                            expanded = showMenu,
-                            onDismissRequest = { showMenu = false }
-                        ) {
-                            InstanceMenuItems(
-                                reminderInstance = reminderInstance,
-                                defaultTimes = defaultTimes,
-                                actions = actions,
-                                onItemClicked = { showMenu = false },
-                                onCustomSnooze = { showCustomSnoozeDialog = true },
-                                onDelete = { showDeleteConfirmation = true }
-                            )
+                    )
+                    if (!reminderInstance.isCompleted) {
+                        Box {
+                            IconButton(onClick = { showMenu = true }) {
+                                Icon(
+                                    Icons.Default.MoreVert,
+                                    contentDescription = stringResource(id = R.string.more_options)
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showMenu,
+                                onDismissRequest = { showMenu = false }
+                            ) {
+                                InstanceMenuItems(
+                                    reminderInstance = reminderInstance,
+                                    defaultTimes = defaultTimes,
+                                    actions = actions,
+                                    onItemClicked = { showMenu = false },
+                                    onCustomSnooze = { showCustomSnoozeDialog = true },
+                                    onDelete = { showDeleteConfirmation = true }
+                                )
+                            }
                         }
                     }
                 }
-            }
-        }
+            },
+        supportingContent = { supportingText(reminderInstance)?.let { Text(it) } },
+        content = { Text(reminderInstance.title, style = textStyle) },
     )
 }
 

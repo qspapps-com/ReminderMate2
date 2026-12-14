@@ -131,10 +131,16 @@
     <string name="permission_decline">వద్దు, ధన్యవాదాలు</string>
     <string name="notification_due_at">సమయం: %1$s</string>
     <string name="notification_action_complete">పూర్తి చేయండి</string>
-    <string name="notification_action_snooze">స్నూజ్ +%1$d నిమి</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">స్నూజ్ +%1$d నిమి</item>
+        <item quantity="other">స్నూజ్ +%1$d నిమి</item>
+    </plurals>
     <string name="about">గురించి</string>
     <string name="never">ఎప్పుడూ వద్దు</string>
-    <string name="overdue_reminders_message">మీకు %d గడువు ముగిసిన రిమైండర్‌లు ఉన్నాయి. వాటిని వీక్షించడానికి నొక్కండి.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">మీకు %d గడువు ముగిసిన రిమైండర్ ఉంది. దానిని వీక్షించడానికి నొక్కండి.</item>
+        <item quantity="other">మీకు %d గడువు ముగిసిన రిమైండర్‌లు ఉన్నాయి. వాటిని వీక్షించడానికి నొక్కండి.</item>
+    </plurals>
     <string name="snooze_until_menu_item">%1$s వరకు స్నూజ్ చేయండి</string>
     <string name="today">ఈరోజు</string>
     <string name="reminders_section_title">రిమైండర్‌లు</string>

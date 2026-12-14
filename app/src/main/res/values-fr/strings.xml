@@ -98,30 +98,37 @@
     <string name="language_marathi">Marathi</string>
     <plurals name="recurrence_minute">
         <item quantity="one">toutes les %d minute</item>
+        <item quantity="many">toutes les %d minutes</item>
         <item quantity="other">toutes les %d minutes</item>
     </plurals>
     <plurals name="recurrence_hour">
         <item quantity="one">toutes les %d heure</item>
+        <item quantity="many">toutes les %d heures</item>
         <item quantity="other">toutes les %d heures</item>
     </plurals>
     <plurals name="recurrence_day">
         <item quantity="one">tous les %d jour</item>
+        <item quantity="many">tous les %d jours</item>
         <item quantity="other">tous les %d jours</item>
     </plurals>
     <plurals name="recurrence_week">
         <item quantity="one">toutes les %d semaine</item>
+        <item quantity="many">toutes les %d semaines</item>
         <item quantity="other">toutes les %d semaines</item>
     </plurals>
     <plurals name="recurrence_month">
         <item quantity="one">tous les %d mois</item>
+        <item quantity="many">tous les %d mois</item>
         <item quantity="other">tous les %d mois</item>
     </plurals>
     <plurals name="recurrence_year">
         <item quantity="one">tous les %d an</item>
+        <item quantity="many">tous les %d ans</item>
         <item quantity="other">tous les %d ans</item>
     </plurals>
     <plurals name="recurrence_for_times">
         <item quantity="one"> pour %d fois</item>
+        <item quantity="many"> pour %d fois</item>
         <item quantity="other"> pour %d fois</item>
     </plurals>
     <string name="notifications_disabled_toast">Les notifications sont désactivées. Vous ne recevrez pas de rappels.</string>
@@ -131,10 +138,18 @@
     <string name="permission_decline">Non merci</string>
     <string name="notification_due_at">Échéance : %1$s</string>
     <string name="notification_action_complete">Terminer</string>
-    <string name="notification_action_snooze">Reporter +%1$d min</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">Reporter +%1$d min</item>
+        <item quantity="many">Reporter +%1$d min</item>
+        <item quantity="other">Reporter +%1$d min</item>
+    </plurals>
     <string name="about">À propos</string>
     <string name="never">Jamais</string>
-    <string name="overdue_reminders_message">Vous avez %d rappels en retard. Appuyez pour les voir.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">Vous avez %d rappel en retard. Appuyez pour le voir.</item>
+        <item quantity="many">Vous avez %d rappels en retard. Appuyez pour les voir.</item>
+        <item quantity="other">Vous avez %d rappels en retard. Appuyez pour les voir.</item>
+    </plurals>
     <string name="snooze_until_menu_item">Reporter jusqu\'à %1$s</string>
     <string name="today">Aujourd’hui</string>
     <string name="reminders_section_title">Rappels</string>

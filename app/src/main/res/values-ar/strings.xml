@@ -159,10 +159,24 @@
     <string name="permission_decline">لا، شكراً</string>
     <string name="notification_due_at">مستحق في %1$s</string>
     <string name="notification_action_complete">إكمال</string>
-    <string name="notification_action_snooze">غفوة +%1$d دقائق</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="zero">غفوة +%1$d دقيقة</item>
+        <item quantity="one">غفوة +دقيقة واحدة</item>
+        <item quantity="two">غفوة +دقيقتين</item>
+        <item quantity="few">غفوة +%1$d دقائق</item>
+        <item quantity="many">غفوة +%1$d دقيقة</item>
+        <item quantity="other">غفوة +%1$d دقيقة</item>
+    </plurals>
     <string name="about">حول</string>
     <string name="never">أبداً</string>
-    <string name="overdue_reminders_message">لديك %d تذكيرات متأخرة. انقر لعرضها.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="zero">ليس لديك تذكيرات متأخرة.</item>
+        <item quantity="one">لديك تذكير واحد متأخر. انقر لعرضه.</item>
+        <item quantity="two">لديك تذكيران متأخران. انقر لعرضهما.</item>
+        <item quantity="few">لديك %d تذكيرات متأخرة. انقر لعرضها.</item>
+        <item quantity="many">لديك %d تذكيرًا متأخرًا. انقر لعرضها.</item>
+        <item quantity="other">لديك %d تذكير متأخر. انقر لعرضها.</item>
+    </plurals>
     <string name="snooze_until_menu_item">غفوة حتى %1$s</string>
     <string name="today">اليوم</string>
     <string name="reminders_section_title">تذكيرات</string>

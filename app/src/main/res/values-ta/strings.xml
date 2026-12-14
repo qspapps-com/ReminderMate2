@@ -131,10 +131,16 @@
     <string name="permission_decline">இல்லை, நன்றி</string>
     <string name="notification_due_at">நேரம்: %1$s</string>
     <string name="notification_action_complete">முடி</string>
-    <string name="notification_action_snooze">ஒத்திவை +%1$d நிமி</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="one">ஒத்திவை +%1$d நிமி</item>
+        <item quantity="other">ஒத்திவை +%1$d நிமி</item>
+    </plurals>
     <string name="about">பற்றி</string>
     <string name="never">ஒருபோதும் இல்லை</string>
-    <string name="overdue_reminders_message">உங்களிடம் %d காலாவதியான நினைவூட்டல்கள் உள்ளன. அவற்றைப் பார்க்க தட்டவும்.</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="one">உங்களிடம் %d காலாவதியான நினைவூட்டல் உள்ளது. அதைப் பார்க்க தட்டவும்.</item>
+        <item quantity="other">உங்களிடம் %d காலாவதியான நினைவூட்டல்கள் உள்ளன. அவற்றைப் பார்க்க தட்டவும்.</item>
+    </plurals>
     <string name="snooze_until_menu_item">%1$s வரை ஒத்திவை</string>
     <string name="today">இன்று</string>
     <string name="reminders_section_title">நினைவூட்டல்கள்</string>

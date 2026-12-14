@@ -41,7 +41,11 @@ class NotificationService @Inject constructor(
             )
             .addAction(
                 0,
-                context.getString(R.string.notification_action_snooze, SNOOZE_MINUTES),
+                context.resources.getQuantityString(
+                    R.plurals.notification_action_snooze,
+                    SNOOZE_MINUTES.toInt(),
+                    SNOOZE_MINUTES
+                ),
                 actionIntent(reminder.id, ACTION_SNOOZE, originalTime, SLOT_SNOOZE) {
                     putExtra(EXTRA_SNOOZE_MINS, SNOOZE_MINUTES)
                 }
@@ -55,7 +59,13 @@ class NotificationService @Inject constructor(
         val notification = NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
             .setSmallIcon(R.drawable.outline_alarm_on_24)
             .setContentTitle(context.getString(R.string.overdue_reminders_title))
-            .setContentText(context.getString(R.string.overdue_reminders_message, count))
+            .setContentText(
+                context.resources.getQuantityString(
+                    R.plurals.overdue_reminders_message,
+                    count,
+                    count
+                )
+            )
             .setContentIntent(
                 openAppIntent(REQUEST_CODE_OVERDUE_SUMMARY, targetScreen = TARGET_SCREEN_OVERDUE)
             )

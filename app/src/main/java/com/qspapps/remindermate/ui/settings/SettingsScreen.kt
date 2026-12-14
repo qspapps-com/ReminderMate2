@@ -134,7 +134,6 @@ fun SettingsScreen(
 
     if (showThemeDialog) {
         ThemeSelectionDialog(
-            currentTheme = uiState.theme,
             onThemeSelected = { viewModel.updateTheme(it) },
             onDismiss = { showThemeDialog = false }
         )
@@ -325,7 +324,6 @@ private fun WorkerStatus.describe(): String = when (this) {
 
 @Composable
 private fun ThemeSelectionDialog(
-    currentTheme: Theme,
     onThemeSelected: (Theme) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -336,7 +334,6 @@ private fun ThemeSelectionDialog(
             Column {
                 Theme.entries.forEach { theme ->
                     ListItem(
-                        headlineContent = { Text(stringResource(id = theme.toStringResource())) },
                         modifier = Modifier
                             .testTag("theme_option_${theme.name}") // Unique tag per theme
                             .clickable { onThemeSelected(theme); onDismiss() },
@@ -349,7 +346,8 @@ private fun ThemeSelectionDialog(
                                 },
                                 contentDescription = null
                             )
-                        }
+                        },
+                        content = { Text(stringResource(id = theme.toStringResource())) }
                     )
                 }
             }
@@ -387,13 +385,13 @@ private fun SettingsItem(
 ) {
     ListItem(
         modifier = modifier.clickable { onClick() }, // Use the modifier here
-        headlineContent = { Text(title) },
         supportingContent = if (subtitle != null) {
             { Text(subtitle) }
         } else null,
         leadingContent = {
             Icon(imageVector = icon, contentDescription = null)
-        }
+        },
+        content = { Text(title) }
     )
 }
 
@@ -410,13 +408,13 @@ private fun SettingsSwitchItem(
 ) {
     ListItem(
         modifier = modifier.clickable { onCheckedChange(!checked) }, // Use the modifier here
-        headlineContent = { Text(title) },
         leadingContent = {
             Icon(imageVector = icon, contentDescription = null)
         },
         trailingContent = {
             Switch(checked = checked, onCheckedChange = onCheckedChange)
-        }
+        },
+        content = { Text(title) }
     )
 }
 

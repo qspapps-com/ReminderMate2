@@ -124,10 +124,14 @@
     <string name="permission_decline">不用了</string>
     <string name="notification_due_at">截止时间：%1$s</string>
     <string name="notification_action_complete">完成</string>
-    <string name="notification_action_snooze">延后 %1$d 分钟</string>
+    <plurals name="notification_action_snooze">
+        <item quantity="other">延后 %1$d 分钟</item>
+    </plurals>
     <string name="about">关于</string>
     <string name="never">从未</string>
-    <string name="overdue_reminders_message">您有 %d 个过期提醒。点击查看。</string>
+    <plurals name="overdue_reminders_message">
+        <item quantity="other">您有 %d 个过期提醒。点击查看。</item>
+    </plurals>
     <string name="snooze_until_menu_item">推迟到 %1$s</string>
     <string name="today">今天</string>
     <string name="reminders_section_title">提醒事项</string>
